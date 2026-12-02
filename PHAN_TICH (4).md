@@ -56,5 +56,5 @@ Lỗi phổ biến trong count_large (hàm đếm giao dịch lớn) nằm ở �
 
 - **Số lời gọi:** Với danh sách có n giao dịch, hàm đệ quy duyệt từng phần tử một sẽ thực hiện khoảng n + 1 lời gọi hàm (tính cả lời gọi chạm trường hợp cơ sở []), tức là độ phức tạp thời gian O(n).
 - **Vì sao không dùng cho hàng nghìn giao dịch (trong Python):**
-  1. **Giới hạn đệ quy (RecursionError):** Python mặc định giới hạn độ sâu ngăn xếp đệ quy khoảng 1000 khung gọi; với dữ liệu lớn hơn ngưỡng này (hoặc kết hợp các hàm lồng nhau), chương trình dễ gặp RecursionError.
-  2. **Tốn bộ nhớ và chi phí gọi hàm:** Mỗi lời gọi tạo thêm stack frame; nếu dùng lát cắt danh sách tx[1:] ở mỗi bước còn tốn thêm thời gian và bộ nhớ sao chép danh sách (O(n^2) nếu cắt list liên tục). Dùng vòng lặp (for) vừa an toàn, vừa tiết kiệm bộ nhớ hơn.
+   **Giới hạn đệ quy (RecursionError):** Python mặc định giới hạn độ sâu ngăn xếp đệ quy khoảng 1000 khung gọi; với dữ liệu lớn hơn ngưỡng này (hoặc kết hợp các hàm lồng nhau), chương trình dễ gặp RecursionError.
+   **Tốn bộ nhớ và chi phí gọi hàm:** Mỗi lời gọi tạo thêm stack frame; nếu dùng lát cắt danh sách tx[1:] ở mỗi bước còn tốn thêm thời gian và bộ nhớ sao chép danh sách (O(n^2) nếu cắt list liên tục). Dùng vòng lặp (for) vừa an toàn, vừa tiết kiệm bộ nhớ hơn.
