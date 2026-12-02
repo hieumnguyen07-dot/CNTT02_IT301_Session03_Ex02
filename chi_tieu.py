@@ -3,16 +3,16 @@
 
 def total_amount(transactions):
     # Tổng số tiền các giao dịch (đơn vị: đồng).
-    if len(transactions) == 1:
-        return transactions[0]
-    return transactions[0] + total_amount(transactions[2:])
+    if len(transactions) == 0:
+        return 0
+    return transactions[0] + total_amount(transactions[1:])
 
 
 def count_large(transactions, limit):
     # Số giao dịch có số tiền từ limit trở lên (để gửi cảnh báo chi tiêu lớn).
     if len(transactions) == 0:
         return 0
-    if transactions[0] > limit:
+    if transactions[0] >= limit:
         return 1 + count_large(transactions[1:], limit)
     return count_large(transactions[1:], limit)
 
